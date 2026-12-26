@@ -1,6 +1,6 @@
 import "./style.css";
 import { catalogue } from "./catalogue.ts";
-import { formatPrix, trierProduits, estTri } from "./outils.ts";
+import { formatPrix, trierProduits, estTri, panierVersTexte, texteVersPanier } from "./outils.ts";
 import { ajouterAuPanier, retirerDuPanier, nombreArticles, resumeCommande, codeValide, quantiteDans, changerQuantite } from "./panier.ts";
 import type { Produit, LignePanier, Tri } from "./types.ts";
 
@@ -28,7 +28,7 @@ const zoneSousTotal = trouver<HTMLSpanElement>("#sous-total");
 const zoneRemise = trouver<HTMLSpanElement>("#remise");
 const zoneLivraison = trouver<HTMLSpanElement>("#livraison");
 
-let panier: LignePanier[] = [];
+let panier: LignePanier[] = texteVersPanier(localStorage.getItem("boutique-panier"), catalogue);
 let tri: Tri = "aucun";
 let codePromo = "";
 
@@ -124,6 +124,7 @@ function afficherCatalogue(): void {
 }
 
 function afficherPanier(): void {
+    localStorage.setItem("boutique-panier", panierVersTexte(panier));
   listePanier.replaceChildren(...panier.map(creerLignePanier));
 
   const resume = resumeCommande(panier, codePromo);
